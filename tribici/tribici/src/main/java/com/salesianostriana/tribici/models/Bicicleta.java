@@ -1,17 +1,16 @@
 package com.salesianostriana.tribici.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
 public class Bicicleta {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,7 +20,11 @@ public class Bicicleta {
     private String modelo;
     private String estado;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "estacion_id")
+    private Estacion estacion;
 
-
+    @OneToMany(mappedBy = "bicicleta", cascade = CascadeType.ALL)
+    private List<Uso> usos = new ArrayList<>();
 
 }

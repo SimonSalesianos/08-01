@@ -1,4 +1,7 @@
 package com.salesianostriana.tribici.repositorios;
 
-public interface UsuarioRepository {
+import com.salesianostriana.tribici.models.Usuario;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 }
